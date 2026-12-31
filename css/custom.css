@@ -262,3 +262,5 @@ a:hover { color: var(--leaf); }
 .dark .t1 { --theme: #8cc8f0; } .dark .t2 { --theme: #7fd8d4; } .dark .t3 { --theme: #c3b0ee; } .dark .t5 { --theme: #b4bec8; }
 .pub-card { border-left: 5px solid var(--theme); scroll-margin-top: 80px; }
 .dark .pub-card { border-left-color: var(--theme); }
+.t4 { --theme: #c2571a; --tint: #fbe6d8; --tint2: #fef6f0; }
+.dark .t4 { --theme: #f2a878; }
