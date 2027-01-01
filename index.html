@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300&display=swap">
 <link rel="stylesheet" href="css/wowchemy.css">
-<link rel="stylesheet" href="css/custom.css?v=3">
+<link rel="stylesheet" href="css/custom.css?v=4">
 <title>Adrito Roy | Biomedical AI</title>
 </head>
 
@@ -49,6 +49,21 @@
 </div>
 
 <div class="page-body">
+
+<!-- News bar: one button per row of the News table, in the same order. Clicking shows that row's text. -->
+<div class="accept-ticker" role="region" aria-label="Latest news">
+  <span class="ticker-label"><span class="ticker-pulse" aria-hidden="true"></span>Latest news</span>
+  <div class="ticker-viewport"><div class="ticker-track"><div class="ticker-set">
+    <button type="button" class="ticker-item t5" data-i="0"><i class="fas fa-trophy" aria-hidden="true"></i> <span class="ticker-date">2026</span> <strong>Financial World Modeling</strong> accepted at AXIOM @ NeurIPS 2026</button>
+    <button type="button" class="ticker-item t4" data-i="1"><i class="fas fa-pen-nib" aria-hidden="true"></i> <span class="ticker-date">Oct 2026</span> <strong>The Mathematics of Optimizing Durga Puja Night</strong> written for the Notre Dame Math Club</button>
+    <button type="button" class="ticker-item t1" data-i="2"><i class="fas fa-award" aria-hidden="true"></i> <span class="ticker-date">Apr 2026</span> <strong>Medical AI Safety</strong> finalist, IEEE Nexus Region 4 Paper Competition</button>
+    <button type="button" class="ticker-item t5" data-i="3"><i class="fas fa-person-chalkboard" aria-hidden="true"></i> <span class="ticker-date">Mar 2026</span> <strong>Transformers and Physics</strong> presented at the APS Global Physics Summit</button>
+    <button type="button" class="ticker-item t1" data-i="4"><i class="fas fa-file-lines" aria-hidden="true"></i> <span class="ticker-date">Jan 2026</span> <strong>Medical AI Safety</strong> full version on arXiv</button>
+    <button type="button" class="ticker-item t3" data-i="5"><i class="fas fa-dna" aria-hidden="true"></i> <span class="ticker-date">Nov 2025</span> <strong>Bioemu-1 and Emissai</strong> presented at the AIChE Annual Meeting</button>
+  </div></div></div>
+  <button type="button" class="ticker-pause" aria-label="Pause news" title="Pause or play"><i class="fas fa-pause"></i></button>
+</div>
+<div class="ticker-detail" id="ticker-detail" hidden><div class="container"><button type="button" class="ticker-close" aria-label="Close"><i class="fas fa-times"></i></button><div class="ticker-detail-body" aria-live="polite"></div></div></div>
 
 <section id="about" class="home-section wg-about">
   <div class="home-section-bg"></div>
@@ -296,6 +311,32 @@
   var tt = document.getElementById('to-top');
   window.addEventListener('scroll', function () { tt.classList.toggle('show', window.scrollY > 900); }, { passive: true });
   tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('.accept-ticker'); if (!bar) return;
+  var track = bar.querySelector('.ticker-track'), set = bar.querySelector('.ticker-set'),
+      panel = document.getElementById('ticker-detail'), body = panel.querySelector('.ticker-detail-body'),
+      pb = bar.querySelector('.ticker-pause'), rows = document.querySelectorAll('#news .news-table tr'), held = false, open = null;
+  // Second copy makes the loop seamless; it is hidden from keyboards and screen readers.
+  var copy = set.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; }); track.appendChild(copy);
+  var items = bar.querySelectorAll('.ticker-item');
+  function setPaused(p) { track.style.animationPlayState = p ? 'paused' : ''; pb.innerHTML = p ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>'; pb.setAttribute('aria-label', p ? 'Play news' : 'Pause news'); }
+  function close() { panel.hidden = true; open = null; items.forEach(function (x) { x.classList.remove('active'); }); setPaused(held); }
+  pb.addEventListener('click', function () { if (open !== null) { held = false; close(); return; } held = !held; setPaused(held); });
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = b.dataset.i, td = rows[i].cells;
+      if (open === i) { close(); return; }
+      items.forEach(function (x) { x.classList.toggle('active', x.dataset.i === i); });
+      body.innerHTML = '<p class="ticker-detail-date">' + td[0].textContent + '</p><p>' + td[1].innerHTML + '</p>';
+      panel.className = 'ticker-detail ' + b.className.match(/\bt\d\b/)[0]; panel.hidden = false; open = i; setPaused(true);
+    });
+  });
+  panel.querySelector('.ticker-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open !== null) close(); });
 })();
 </script>
 </body>
