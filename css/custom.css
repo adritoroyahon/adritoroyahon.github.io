@@ -316,3 +316,7 @@ body { margin-top: 50px; } /* height of the fixed menu, so the news bar sits ful
 .dark .btn-outline-primary { color: #8cc8f0; border-color: #5f93b8; }
 .dark .btn-outline-primary:hover, .dark .btn-outline-primary:focus { color: #fff; }
 .dark .ticker-detail { border-left-color: var(--theme); }
+.dark .news-table, .dark .news-table td, .dark .pub-card-body .pub-title a { color: #e6ebf0; }
+.dark .pub-card-body .pub-title a:hover { color: #7fd8d4; }
+.dark .role-note a, .dark .page-footer a, .dark footer a, .dark .home-section li a { color: #8cc8f0; }
+.dark .btn-primary, .dark .btn-primary:hover { color: #fff; }
